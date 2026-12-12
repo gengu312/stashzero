@@ -37,6 +37,11 @@ notion = [
     "notion-client>=2.2.1",
 ]
 
+[project.urls]
+Homepage = "https://github.com/gengu312/stashzero"
+Repository = "https://github.com/gengu312/stashzero"
+Issues = "https://github.com/gengu312/stashzero/issues"
+
 [dependency-groups]
 dev = [
     "pytest>=8.2.0",
