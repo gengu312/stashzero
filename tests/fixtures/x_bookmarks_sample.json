@@ -1,0 +1,25 @@
+[
+  {
+    "id_str": "1890000000000000001",
+    "full_text": "Must-read essay on durable knowledge systems: https://t.co/essay123 and also check https://t.co/repo456",
+    "created_at": "Wed Oct 14 12:00:00 +0000 2026",
+    "user": { "screen_name": "dev_writer", "name": "Dev Writer" },
+    "folder": "Tech Reads",
+    "hashtags": ["pkm", "architecture"]
+  },
+  {
+    "id_str": "1890000000000000002",
+    "full_text": "Sharing this Bilibili Python pipeline video https://m.bilibili.com/video/BV1xx411c7mD/?vd_source=trackme",
+    "created_at": "Thu Oct 15 09:00:00 +0000 2026",
+    "user": { "screen_name": "curator_bot", "name": "Curator" },
+    "folder": "Tech Reads",
+    "entities": {
+      "urls": [
+        {
+          "url": "https://t.co/bili789",
+          "expanded_url": "https://m.bilibili.com/video/BV1xx411c7mD/?vd_source=trackme"
+        }
+      ]
+    }
+  }
+]

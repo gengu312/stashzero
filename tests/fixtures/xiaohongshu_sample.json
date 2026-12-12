@@ -1,0 +1,29 @@
+{
+  "notes": [
+    {
+      "note_id": "65a1b2c3d4e5f60718293a4b",
+      "title": "Osaka Coffee & Ramen Guide",
+      "desc": "Three favorite local coffee roasters and late-night ramen spots near Namba.",
+      "user": { "nickname": "FoodExplorer" },
+      "board_name": "探店",
+      "tags": ["travel", "coffee", "探店"],
+      "type": "normal",
+      "images": [
+        "https://img.example.com/xhs/coffee1.png",
+        "https://img.example.com/xhs/coffee2.png"
+      ]
+    },
+    {
+      "note_id": "65a1b2c3d4e5f60718293a4c",
+      "title": "Minimalist Mechanical Keyboard Desk Setup",
+      "desc": "Cable management tips, split ergonomic keyboard layout, and monitor arm review.",
+      "user": { "nickname": "DeskBuilder" },
+      "board_name": "Desk Gear",
+      "tags": ["desk", "keyboard"],
+      "type": "normal",
+      "images": [
+        "https://img.example.com/xhs/desk1.png"
+      ]
+    }
+  ]
+}

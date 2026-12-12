@@ -53,6 +53,9 @@ local-folder = "stashzero.connectors.local_folder:LocalFolderConnector"
 github-stars = "stashzero.connectors.github_stars:GitHubStarsConnector"
 browser-bookmarks = "stashzero.connectors.browser_bookmarks:BrowserBookmarksConnector"
 screenshots = "stashzero.connectors.screenshots:ScreenshotsConnector"
+bilibili = "stashzero.connectors.bilibili:BilibiliConnector"
+x = "stashzero.connectors.x:XConnector"
+xiaohongshu = "stashzero.connectors.xiaohongshu:XiaohongshuConnector"
 
 [project.entry-points."stashzero.extractors"]
 github_repo = "stashzero.extractors.github_repo:GitHubRepoExtractor"

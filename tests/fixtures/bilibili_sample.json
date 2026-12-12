@@ -1,0 +1,50 @@
+{
+  "folders": [
+    {
+      "id": "1001",
+      "title": "AI Workflow",
+      "medias": [
+        {
+          "id": 90001,
+          "bvid": "BV1xx411c7mD",
+          "type": 2,
+          "title": "Build a Local AI Knowledge Pipeline with Python",
+          "intro": "Full walkthrough and repo: https://github.com/example-org/awesome-mac-cli",
+          "upper": { "name": "TechCreator" },
+          "pubtime": 1760000000,
+          "fav_time": 1761000000,
+          "attr": 0,
+          "transcript_markdown": "- `00:05` Welcome to the local knowledge workflow tutorial.\n- `00:20` Always verify output files before deleting favorites."
+        },
+        {
+          "id": 90002,
+          "bvid": "BV1dead00001",
+          "type": 2,
+          "title": "已失效视频",
+          "intro": "",
+          "upper": { "name": "Unknown" },
+          "pubtime": 1700000000,
+          "fav_time": 1701000000,
+          "attr": 9
+        }
+      ]
+    },
+    {
+      "id": "1002",
+      "title": "Music",
+      "medias": [
+        {
+          "id": 90003,
+          "bvid": "BV1music0001",
+          "type": 2,
+          "title": "Lo-fi Coding Beats 2 Hours",
+          "intro": "Focus music",
+          "upper": { "name": "ChillFM" },
+          "pubtime": 1750000000,
+          "fav_time": 1755000000,
+          "attr": 0
+        }
+      ]
+    }
+  ]
+}

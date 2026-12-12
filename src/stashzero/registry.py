@@ -6,10 +6,13 @@ import importlib.metadata
 from typing import Any
 
 from stashzero.connectors.base import BaseConnector
+from stashzero.connectors.bilibili import BilibiliConnector
 from stashzero.connectors.browser_bookmarks import BrowserBookmarksConnector
 from stashzero.connectors.github_stars import GitHubStarsConnector
 from stashzero.connectors.local_folder import LocalFolderConnector
 from stashzero.connectors.screenshots import ScreenshotsConnector
+from stashzero.connectors.x import XConnector
+from stashzero.connectors.xiaohongshu import XiaohongshuConnector
 from stashzero.extractors.base import BaseExtractor, ExtractorRouter, PassthroughExtractor
 from stashzero.extractors.github_repo import GitHubRepoExtractor
 from stashzero.extractors.image_post import ImagePostExtractor
@@ -53,6 +56,9 @@ class PluginRegistry:
             GitHubStarsConnector,
             BrowserBookmarksConnector,
             ScreenshotsConnector,
+            BilibiliConnector,
+            XConnector,
+            XiaohongshuConnector,
         ):
             self.register_connector(conn_cls)
 

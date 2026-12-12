@@ -123,4 +123,40 @@ class ExtractorRouter:
             except Exception as exc:  # noqa: BLE001
                 asset.warnings.append(f"github_repo_enrichment_failed:{exc}")
 
+        # Outbound web article enrichment for social posts/threads linking to articles
+        web_ext = self._by_id.get("web_article")
+        if (
+            web_ext is not None
+            and primary.extractor_id != "web_article"
+            and item.outbound_urls
+            and not (ctx.offline and ctx.http_transport is None)
+        ):
+            from stashzero.core.models import MediaType
+            from stashzero.core.url_norm import extract_github_repo
+
+            for ou in item.outbound_urls[:1]:
+                if extract_github_repo(ou) is not None:
+                    continue
+                synthetic = item.model_copy(
+                    update={
+                        "url": ou,
+                        "canonical_url": ou,
+                        "media_type": MediaType.ARTICLE,
+                        "raw_meta": {},
+                    }
+                )
+                if web_ext.can_handle(synthetic):
+                    try:
+                        web_asset = await web_ext.extract(synthetic, decision, ctx)
+                        if web_asset.body_markdown.strip():
+                            asset.body_markdown = (
+                                asset.body_markdown.rstrip()
+                                + f"\n\n---\n\n## Linked Article ({ou})\n\n"
+                                + web_asset.body_markdown.strip()
+                            )
+                        asset.attachments.extend(web_asset.attachments)
+                        asset.warnings.extend(web_asset.warnings)
+                    except Exception as exc:  # noqa: BLE001
+                        asset.warnings.append(f"outbound_article_enrichment_failed:{exc}")
+
         return asset
