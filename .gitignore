@@ -1,0 +1,46 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local private configuration, state, cookies, and snapshots
+.env
+.env.*
+*.local.yaml
+*.local.yml
+*.local.json
+cookies*.json
+cookies*.txt
+.stashzero/
+state/
+backups/
+staging/
+runs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Temp media files
+*.mp3
+*.m4a
+*.wav
+*.mp4
+*.mkv
+*.webm
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
