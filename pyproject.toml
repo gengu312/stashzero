@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stashzero"
+version = "0.1.0"
+description = "Inbox Zero for your cross-platform bookmarks — harvest, deduplicate, triage, extract, sink, verify, and safely clean."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "StashZero Contributors" },
+]
+keywords = ["bookmarks", "knowledge-base", "obsidian", "markdown", "notion", "cli", "agent-skill"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.0",
+    "typer>=0.12.3",
+]
+
+[project.optional-dependencies]
+notion = [
+    "notion-client>=2.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+stashzero = "stashzero.cli:main"
+sz = "stashzero.cli:main"
+
+[project.entry-points."stashzero.connectors"]
+local-folder = "stashzero.connectors.local_folder:LocalFolderConnector"
+github-stars = "stashzero.connectors.github_stars:GitHubStarsConnector"
+browser-bookmarks = "stashzero.connectors.browser_bookmarks:BrowserBookmarksConnector"
+
+[project.entry-points."stashzero.extractors"]
+passthrough = "stashzero.extractors.base:PassthroughExtractor"
+
+[project.entry-points."stashzero.sinks"]
+obsidian = "stashzero.sinks.obsidian:ObsidianSink"
+markdown-folder = "stashzero.sinks.markdown_folder:MarkdownFolderSink"
+json = "stashzero.sinks.json_sink:JsonSink"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stashzero"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]

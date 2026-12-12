@@ -1,0 +1,256 @@
+# StashZero Configuration Example
+# Copy to ~/.config/stashzero/config.yaml and customize for your local setup.
+# NEVER commit personal tokens, cookies, or real private vault paths to a public repo.
+
+# Where StashZero stores its incremental ledger (processed-index.json),
+# immutable raw backups (backups/), and per-run staging files (runs/).
+state_dir: "~/.local/share/stashzero"
+
+# Default connectors when running `stashzero export` without --sources
+default_sources:
+  - local-folder
+  - github-stars
+  - browser-bookmarks
+
+# Default output sinks when running `stashzero ingest` without --sinks
+default_sinks:
+  - obsidian
+
+# ---------------------------------------------------------------------------
+# Triage & Domain-Aware Staleness Policy
+# ---------------------------------------------------------------------------
+triage:
+  # Fast-decay content (e.g., AI models/tools, OS workarounds) is flagged
+  # `possibly_stale` after this many months.
+  fast_decay_months: 18
+  # GitHub repositories with no push for this many months are flagged stale.
+  github_inactive_months: 24
+  fast_decay_keywords:
+    - "llm"
+    - "gpt"
+    - "ai tool"
+    - "stable diffusion"
+    - "prompt"
+    - "agent"
+    - "plugin"
+    - "workaround"
+    - "crack"
+    - "beta"
+    - "nightly"
+    - "homebrew"
+    - "mac app"
+  slow_decay_keywords:
+    - "algorithm"
+    - "architecture"
+    - "design pattern"
+    - "book"
+    - "recipe"
+    - "cooking"
+    - "travel"
+    - "fitness"
+    - "health"
+    - "fundamentals"
+    - "history"
+    - "essay"
+  action_contexts:
+    - "Mac"
+    - "Windows"
+    - "Workflow"
+    - "Life"
+  taxonomy:
+    - topic: "tools/mac"
+      keywords: ["macos", "mac", "raycast", "alfred", "brew", "homebrew", "karabiner"]
+      action_context: "Mac"
+      default_tier: "B"
+    - topic: "tools/windows"
+      keywords: ["windows", "wsl", "winget", "powershell", "autohotkey"]
+      action_context: "Windows"
+      default_tier: "B"
+    - topic: "tools/cross-platform"
+      keywords: ["cli", "terminal", "docker", "git", "editor", "neovim", "vscode", "app", "tool"]
+      action_context: "Workflow"
+      default_tier: "B"
+    - topic: "workflow/ai"
+      keywords: ["ai", "llm", "agent", "mcp", "claude", "codex", "whisper", "asr", "rag"]
+      action_context: "Workflow"
+      default_tier: "A"
+    - topic: "workflow/productivity"
+      keywords: ["obsidian", "notion", "pkm", "workflow", "automation", "bookmark", "note"]
+      action_context: "Workflow"
+      default_tier: "A"
+    - topic: "workflow/dev"
+      keywords: ["python", "rust", "typescript", "go", "architecture", "database", "testing", "devops"]
+      action_context: "Workflow"
+      default_tier: "A"
+    - topic: "learning/general"
+      keywords: ["tutorial", "course", "paper", "guide", "book", "lecture", "deep dive"]
+      action_context: ""
+      default_tier: "A"
+    - topic: "life/food-travel"
+      keywords: ["recipe", "food", "restaurant", "coffee", "travel", "hotel", "itinerary"]
+      action_context: "Life"
+      default_tier: "B"
+    - topic: "life/gear-shopping"
+      keywords: ["keyboard", "desk", "monitor", "gear", "review", "buying guide", "edc"]
+      action_context: "Life"
+      default_tier: "B"
+    - topic: "life/health"
+      keywords: ["fitness", "workout", "sleep", "running", "stretch", "health"]
+      action_context: "Life"
+      default_tier: "B"
+    - topic: "life/entertainment"
+      keywords: ["music", "movie", "game", "anime", "podcast"]
+      action_context: "Life"
+      default_tier: "C"
+
+# ---------------------------------------------------------------------------
+# Extractors (Multimodal Content Processing)
+# ---------------------------------------------------------------------------
+extractors:
+  web_article:
+    use_defuddle: true
+    defuddle_command: "defuddle"
+    download_images: true
+    min_image_bytes: 2048
+    timeout_sec: 20
+  video:
+    ytdlp_command: "yt-dlp"
+    ffmpeg_command: "ffmpeg"
+    ffprobe_command: "ffprobe"
+    subtitle_langs: ["zh-Hans", "zh-CN", "zh", "en"]
+    # Optional local ASR command template. Placeholders: {audio}, {out}, {dir}
+    # Example: "mlx_whisper {audio} --output-format txt --output-dir {dir}"
+    # Example: "qwen3-asr --input {audio} --output {out}"
+    asr_command: ""
+    enable_keyframes: false
+    max_keyframes: 8
+    scene_threshold: 0.35
+  github_repo:
+    use_gh_cli: true
+    token_env: "GITHUB_TOKEN"
+  image_post:
+    # Optional OCR command template. Placeholders: {image}, {out}
+    ocr_command: ""
+  screenshots:
+    ocr_command: ""
+    vision_command: ""
+
+# ---------------------------------------------------------------------------
+# Hard Verification Gate
+# ---------------------------------------------------------------------------
+verifier:
+  min_markdown_bytes: 80
+  min_rollup_markdown_bytes: 40
+
+# ---------------------------------------------------------------------------
+# Safe Inbox Cleanup (Flexible: Organize-Only vs Selective/Full Cleanup)
+# ---------------------------------------------------------------------------
+cleanup:
+  # Default policy:
+  #   "ask"            -> ask / follow per-item `keep_in_source` in review sheet
+  #   "organize_only"  -> organize into KB only; never delete from source
+  #   "clean_verified" -> clean verified, non-whitelisted, non-kept items
+  default_policy: "ask"
+  # Per-platform override: e.g. keep Xiaohongshu or local exports as active memos
+  platform_policies:
+    local-folder: "organize_only"
+    # xiaohongshu: "organize_only"
+    # bilibili: "clean_verified"
+  # Favorites folders that StashZero will NEVER clean (case-insensitive)
+  whitelist_folders:
+    - "Music"
+    - "Keep Forever"
+    - "备忘录"
+    - "探店"
+
+# ---------------------------------------------------------------------------
+# Input Connectors (configure only what you use)
+# ---------------------------------------------------------------------------
+connectors:
+  local-folder:
+    # Generic read-only folder containing exported notes/Markdown/JSONL/media
+    paths:
+      - "~/exports/notes"
+    recursive: true
+
+  github-stars:
+    # Uses GITHUB_TOKEN env var or `gh` CLI; or point `export_file` to a JSON snapshot
+    token_env: "GITHUB_TOKEN"
+    use_gh_cli: true
+    export_file: ""
+    max_items: 500
+
+  browser-bookmarks:
+    # Point to Netscape bookmarks.html or Chromium Bookmarks JSON file
+    files:
+      - "~/exports/bookmarks.html"
+
+  screenshots:
+    paths:
+      - "~/Pictures/Screenshots"
+    recursive: false
+
+  bilibili:
+    # Prefer local export JSON or user-supplied cookie file (never commit cookies!)
+    export_file: ""
+    cookie_file: ""
+    include_watch_later: false
+    whitelist_folders: ["Music"]
+    request_interval_sec: 0.8
+
+  x:
+    export_file: ""
+    expand_tco: true
+    cleanup_mode: "manual_guide"
+
+  xiaohongshu:
+    export_file: ""
+    # High-risk anti-bot platform: always manual_guide
+    cleanup_mode: "manual_guide"
+
+  youtube:
+    export_file: ""
+    playlist_urls: []
+    cookie_file: ""
+
+  zhihu:
+    export_file: ""
+    collection_ids: []
+    cookie_file: ""
+
+  douyin:
+    export_file: ""
+    # High-risk anti-bot platform: always manual_guide
+    cleanup_mode: "manual_guide"
+
+# ---------------------------------------------------------------------------
+# Output Sinks (choose Obsidian, plain Markdown, Notion, JSON, or multiple)
+# ---------------------------------------------------------------------------
+sinks:
+  obsidian:
+    vault_path: "~/my-vault"
+    inbox_dir: "00-Inbox"
+    knowledge_dir: "20-Knowledge"
+    sources_dir: "30-Sources"
+    archive_dir: "90-Archive"
+    attachments_dir: "Attachments"
+    topic_rollup_dir: "20-Knowledge/Collections"
+    action_checklist_path: "20-Knowledge/Actionable-Checklist.md"
+
+  markdown-folder:
+    output_dir: "~/my-knowledge-base"
+    items_dir: "knowledge"
+    sources_dir: "sources"
+    archive_dir: "archive"
+    attachments_dir: "attachments"
+    rollups_dir: "collections"
+    action_checklist_path: "Actionable-Checklist.md"
+
+  notion:
+    token_env: "NOTION_TOKEN"
+    database_id: ""
+    api_base_url: "https://api.notion.com/v1"
+    notion_version: "2022-06-28"
+
+  json:
+    output_path: "~/exports/stashzero-bundle.jsonl"

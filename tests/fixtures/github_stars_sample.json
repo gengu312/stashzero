@@ -1,0 +1,32 @@
+[
+  {
+    "starred_at": "2026-03-01T10:00:00Z",
+    "repo": {
+      "full_name": "example-org/awesome-mac-cli",
+      "html_url": "https://github.com/example-org/awesome-mac-cli",
+      "description": "Fast macOS CLI launcher and homebrew utilities",
+      "language": "Rust",
+      "stargazers_count": 4200,
+      "archived": false,
+      "created_at": "2025-10-01T00:00:00Z",
+      "pushed_at": "2026-10-15T00:00:00Z",
+      "topics": ["macos", "cli", "homebrew"],
+      "license": { "spdx_id": "MIT" }
+    }
+  },
+  {
+    "starred_at": "2023-01-10T08:00:00Z",
+    "repo": {
+      "full_name": "legacy-org/old-ai-plugin",
+      "html_url": "https://github.com/legacy-org/old-ai-plugin",
+      "description": "Legacy GPT plugin workaround for beta IDE",
+      "language": "Python",
+      "stargazers_count": 120,
+      "archived": true,
+      "created_at": "2022-05-01T00:00:00Z",
+      "pushed_at": "2023-04-01T00:00:00Z",
+      "topics": ["llm", "plugin"],
+      "license": { "spdx_id": "Apache-2.0" }
+    }
+  }
+]

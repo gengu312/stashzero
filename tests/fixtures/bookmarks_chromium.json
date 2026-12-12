@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "roots": {
+    "bookmark_bar": {
+      "type": "folder",
+      "name": "Bookmarks Bar",
+      "children": [
+        {
+          "type": "folder",
+          "name": "Dev",
+          "children": [
+            {
+              "id": "101",
+              "type": "url",
+              "name": "Designing Resilient Pipelines",
+              "url": "https://example.com/articles/resilient-pipelines?ref=hn",
+              "date_added": "13380000000000000"
+            },
+            {
+              "id": "102",
+              "type": "url",
+              "name": "Dead Tutorial Link",
+              "url": "https://example.com/articles/gone-404",
+              "date_added": "13380000000000001"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Keep Forever",
+          "children": [
+            {
+              "id": "103",
+              "type": "url",
+              "name": "Classic Algorithms Reference",
+              "url": "https://example.com/books/algorithms-fundamentals",
+              "date_added": "13300000000000000"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
