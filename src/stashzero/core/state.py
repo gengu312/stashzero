@@ -265,6 +265,7 @@ class RunContext:
     state: StateStore
     enable_keyframes: bool = False
     enable_asr: bool = False
+    offline: bool = False
     whitelist_folders: list[str] = field(default_factory=list)
     http_transport: Any = None  # Optional httpx AsyncBaseTransport/BaseTransport for testing
     extra: dict[str, Any] = field(default_factory=dict)

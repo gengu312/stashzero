@@ -52,8 +52,14 @@ sz = "stashzero.cli:main"
 local-folder = "stashzero.connectors.local_folder:LocalFolderConnector"
 github-stars = "stashzero.connectors.github_stars:GitHubStarsConnector"
 browser-bookmarks = "stashzero.connectors.browser_bookmarks:BrowserBookmarksConnector"
+screenshots = "stashzero.connectors.screenshots:ScreenshotsConnector"
 
 [project.entry-points."stashzero.extractors"]
+github_repo = "stashzero.extractors.github_repo:GitHubRepoExtractor"
+video = "stashzero.extractors.video:VideoExtractor"
+screenshots = "stashzero.extractors.screenshots:ScreenshotsExtractor"
+image_post = "stashzero.extractors.image_post:ImagePostExtractor"
+web_article = "stashzero.extractors.web_article:WebArticleExtractor"
 passthrough = "stashzero.extractors.base:PassthroughExtractor"
 
 [project.entry-points."stashzero.sinks"]

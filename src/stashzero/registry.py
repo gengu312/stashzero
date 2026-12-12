@@ -9,7 +9,13 @@ from stashzero.connectors.base import BaseConnector
 from stashzero.connectors.browser_bookmarks import BrowserBookmarksConnector
 from stashzero.connectors.github_stars import GitHubStarsConnector
 from stashzero.connectors.local_folder import LocalFolderConnector
+from stashzero.connectors.screenshots import ScreenshotsConnector
 from stashzero.extractors.base import BaseExtractor, ExtractorRouter, PassthroughExtractor
+from stashzero.extractors.github_repo import GitHubRepoExtractor
+from stashzero.extractors.image_post import ImagePostExtractor
+from stashzero.extractors.screenshots import ScreenshotsExtractor
+from stashzero.extractors.video import VideoExtractor
+from stashzero.extractors.web_article import WebArticleExtractor
 from stashzero.sinks.base import BaseSink
 from stashzero.sinks.json_sink import JsonSink
 from stashzero.sinks.markdown_folder import MarkdownFolderSink
@@ -46,10 +52,19 @@ class PluginRegistry:
             LocalFolderConnector,
             GitHubStarsConnector,
             BrowserBookmarksConnector,
+            ScreenshotsConnector,
         ):
             self.register_connector(conn_cls)
 
-        self.register_extractor(PassthroughExtractor)
+        for ext_cls in (
+            GitHubRepoExtractor,
+            VideoExtractor,
+            ScreenshotsExtractor,
+            ImagePostExtractor,
+            WebArticleExtractor,
+            PassthroughExtractor,
+        ):
+            self.register_extractor(ext_cls)
 
         for sink_cls in (
             ObsidianSink,

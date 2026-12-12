@@ -99,12 +99,16 @@ class ExtractorRouter:
 
         # Outbound GitHub repo enrichment (e.g. X tweet or Bilibili video linking to a repo)
         gh_ext = self._by_id.get("github_repo")
-        if (
+        can_enrich_gh = (
             gh_ext is not None
             and primary.extractor_id != "github_repo"
             and item.outbound_urls
-            and gh_ext.can_handle(item)
-        ):
+            and (
+                getattr(gh_ext, "can_enrich_outbound", None) is not None
+                and gh_ext.can_enrich_outbound(item)  # type: ignore[attr-defined]
+            )
+        )
+        if can_enrich_gh:
             try:
                 enriched = await gh_ext.extract(item, decision, ctx)
                 if enriched.repo_meta:

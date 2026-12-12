@@ -106,9 +106,9 @@ def test_full_offline_e2e_pipeline_and_corrupted_file_blocks_cleanup(tmp_path: P
     assert res.exit_code == 0, res.output
     assert json.loads(res.output)["approved"] == 7
 
-    # 4. Ingest to Obsidian + Plain Markdown + JSON simultaneously
+    # 4. Ingest to Obsidian + Plain Markdown + JSON simultaneously (offline)
     res = runner.invoke(
-        app, ["ingest", "--config", str(cfg_path), "--run-id", "e2e-run-1", "--json"]
+        app, ["ingest", "--config", str(cfg_path), "--run-id", "e2e-run-1", "--offline", "--json"]
     )
     assert res.exit_code == 0, res.output
     ingest_data = json.loads(res.output)

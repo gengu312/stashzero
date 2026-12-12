@@ -386,6 +386,7 @@ def ingest(
     sinks: str | None = typer.Option(None, "--sinks", help="Comma-separated sink IDs."),
     keyframes: bool = typer.Option(False, "--keyframes", help="Extract video keyframes for Tier A videos."),
     asr: bool = typer.Option(False, "--asr", help="Enable local ASR fallback when video subtitles are missing."),
+    offline: bool = typer.Option(False, "--offline", help="Skip live HTTP/CLI extraction; use local exports & metadata only."),
     config: Path | None = typer.Option(None, "--config", "-c", help="Path to config YAML."),
     json_output: bool = typer.Option(False, "--json", help="Emit JSON output."),
 ) -> None:
@@ -399,6 +400,7 @@ def ingest(
         state=state,
         enable_keyframes=keyframes or cfg.extractors.video.enable_keyframes,
         enable_asr=asr or bool(cfg.extractors.video.asr_command.strip()),
+        offline=offline,
     )
 
     items = state.load_raw_items(run_id)
