@@ -1,0 +1,32 @@
+{
+  "collections": [
+    {
+      "title": "Engineering Fundamentals",
+      "items": [
+        {
+          "content": {
+            "id": "88001122",
+            "type": "answer",
+            "question": {
+              "id": "550011",
+              "title": "How to build a durable personal knowledge workflow?"
+            },
+            "author": { "name": "SystemsEngineer" },
+            "excerpt": "<p>Treat favorites as an inbox and review periodically.</p>",
+            "created_time": 1758000000
+          }
+        },
+        {
+          "content": {
+            "id": "99002233",
+            "type": "article",
+            "title": "Understanding Python Asyncio Concurrency Patterns",
+            "author": { "name": "PyDev" },
+            "excerpt": "<p>Structured concurrency, semaphores, and graceful cancellation.</p>",
+            "created_time": 1760000000
+          }
+        }
+      ]
+    }
+  ]
+}

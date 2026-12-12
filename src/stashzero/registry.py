@@ -8,11 +8,14 @@ from typing import Any
 from stashzero.connectors.base import BaseConnector
 from stashzero.connectors.bilibili import BilibiliConnector
 from stashzero.connectors.browser_bookmarks import BrowserBookmarksConnector
+from stashzero.connectors.douyin import DouyinConnector
 from stashzero.connectors.github_stars import GitHubStarsConnector
 from stashzero.connectors.local_folder import LocalFolderConnector
 from stashzero.connectors.screenshots import ScreenshotsConnector
 from stashzero.connectors.x import XConnector
 from stashzero.connectors.xiaohongshu import XiaohongshuConnector
+from stashzero.connectors.youtube import YouTubeConnector
+from stashzero.connectors.zhihu import ZhihuConnector
 from stashzero.extractors.base import BaseExtractor, ExtractorRouter, PassthroughExtractor
 from stashzero.extractors.github_repo import GitHubRepoExtractor
 from stashzero.extractors.image_post import ImagePostExtractor
@@ -22,6 +25,7 @@ from stashzero.extractors.web_article import WebArticleExtractor
 from stashzero.sinks.base import BaseSink
 from stashzero.sinks.json_sink import JsonSink
 from stashzero.sinks.markdown_folder import MarkdownFolderSink
+from stashzero.sinks.notion import NotionSink
 from stashzero.sinks.obsidian import ObsidianSink
 
 EP_CONNECTORS = "stashzero.connectors"
@@ -59,6 +63,9 @@ class PluginRegistry:
             BilibiliConnector,
             XConnector,
             XiaohongshuConnector,
+            YouTubeConnector,
+            ZhihuConnector,
+            DouyinConnector,
         ):
             self.register_connector(conn_cls)
 
@@ -75,6 +82,7 @@ class PluginRegistry:
         for sink_cls in (
             ObsidianSink,
             MarkdownFolderSink,
+            NotionSink,
             JsonSink,
         ):
             self.register_sink(sink_cls)

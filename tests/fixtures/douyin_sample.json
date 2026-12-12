@@ -1,0 +1,26 @@
+{
+  "aweme_list": [
+    {
+      "aweme_id": "7399001122334455667",
+      "desc": "10-Minute Stir-Fry Noodles Recipe #recipe #cooking",
+      "author": { "nickname": "HomeChef" },
+      "collect_name": "菜谱",
+      "create_time": 1750000000,
+      "text_extra": [
+        { "hashtag_name": "recipe" },
+        { "hashtag_name": "cooking" }
+      ]
+    },
+    {
+      "aweme_id": "7399001122334455668",
+      "desc": "MacBook Window Management Shortcuts #macos #productivity",
+      "author": { "nickname": "TechTips" },
+      "collect_name": "Mac Tips",
+      "create_time": 1761000000,
+      "text_extra": [
+        { "hashtag_name": "macos" },
+        { "hashtag_name": "productivity" }
+      ]
+    }
+  ]
+}

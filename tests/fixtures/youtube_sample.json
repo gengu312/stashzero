@@ -1,0 +1,19 @@
+{
+  "title": "Watch Later",
+  "entries": [
+    {
+      "id": "dQw4w9WgXcQ",
+      "title": "Systems Design Deep Dive: Event Sourcing",
+      "uploader": "ArchitectureChannel",
+      "upload_date": "20260410",
+      "duration": 1420,
+      "description": "End-to-end engineering deep dive into event sourcing."
+    },
+    {
+      "id": "goneVideo00",
+      "title": "[Deleted video]",
+      "uploader": "",
+      "upload_date": "20220101"
+    }
+  ]
+}
